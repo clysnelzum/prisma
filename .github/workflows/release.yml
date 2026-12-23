@@ -98,14 +98,14 @@ jobs:
           export APPIMAGE_EXTRACT_AND_RUN=1
           export LDAI_OUTPUT="Prisma-Linux-${VERSION}-x86_64.AppImage"
           
-          ICON_FILE="AppDir/usr/share/icons/hicolor/256x256/apps/org.prismlauncher.PrismLauncher.png"
+          ICON_FILE="AppDir/usr/share/icons/hicolor/256x256/apps/org.prisma.Prisma.png"
           if [ ! -f "$ICON_FILE" ]; then
-            ICON_FILE="program_info/org.prismlauncher.PrismLauncher_256.png"
+            ICON_FILE="program_info/org.prisma.Prisma_256.png"
           fi
           
           ./linuxdeploy --appdir AppDir \
-            --executable AppDir/usr/bin/prismlauncher \
-            --desktop-file AppDir/usr/share/applications/org.prismlauncher.PrismLauncher.desktop \
+            --executable AppDir/usr/bin/prisma \
+            --desktop-file AppDir/usr/share/applications/org.prisma.Prisma.desktop \
             --icon-file "$ICON_FILE" \
             --plugin qt \
             --output appimage
@@ -174,14 +174,14 @@ jobs:
           mkdir -p "$STAGE"
 
           # Binaries
-          if [ -f "build/prismlauncher.exe" ]; then
-            cp build/prismlauncher*.exe "$STAGE/"
-          elif [ -f "build/launcher/prismlauncher.exe" ]; then
-            cp build/launcher/prismlauncher*.exe "$STAGE/"
+          if [ -f "build/prisma.exe" ]; then
+            cp build/prisma*.exe "$STAGE/"
+          elif [ -f "build/launcher/prisma.exe" ]; then
+            cp build/launcher/prisma*.exe "$STAGE/"
           else
-            find build -maxdepth 2 -type f -name "prismlauncher*.exe" -exec cp {} "$STAGE/" \;
+            find build -maxdepth 2 -type f -name "prisma*.exe" -exec cp {} "$STAGE/" \;
           fi
-          test -f "$STAGE/prismlauncher.exe" || { echo "ERROR: prismlauncher.exe not found!"; exit 1; }
+          test -f "$STAGE/prisma.exe" || { echo "ERROR: prisma.exe not found!"; exit 1; }
 
           # Qt DLLs
           for dll in \
@@ -216,7 +216,7 @@ jobs:
           # Java launcher jars
           mkdir -p "$STAGE/jars"
           cp build/jars/*.jar "$STAGE/jars/" 2>/dev/null || true
-          cp -r install/share/prismlauncher/jars/* "$STAGE/jars/" 2>/dev/null || true
+          cp -r install/share/Prisma/jars/* "$STAGE/jars/" 2>/dev/null || true
 
           # Config files
           printf "[Paths]\nPrefix = .\nPlugins = plugins\n" > "$STAGE/qt.conf"
@@ -273,7 +273,7 @@ jobs:
           body: |
             ## Prisma ${{ inputs.tag_name || github.ref_name }}
             
-            Fork de [PrismLauncher](https://github.com/PrismLauncher/PrismLauncher) con soporte para cuentas online y offline.
+            Launcher de Minecraft con soporte para cuentas online y offline.
             
             ### Descargas
             - **Linux**: AppImage (x86_64)
@@ -281,6 +281,6 @@ jobs:
             
             ### Notas
             - Linux: `chmod +x Prisma-Linux-*.AppImage && ./Prisma-Linux-*.AppImage`
-            - Windows: Descomprimir el archivo ZIP en cualquier carpeta o pendrive y ejecutar `prismlauncher.exe`
+            - Windows: Descomprimir el archivo ZIP en cualquier carpeta o pendrive y ejecutar `prisma.exe`
           files: |
             artifacts/**/*

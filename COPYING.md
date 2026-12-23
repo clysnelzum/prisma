@@ -1,3 +1,9 @@
+## Prisma
+
+Prisma is a fork of Prism Launcher. The original Prism Launcher copyright and
+license notice is retained below, along with the notices for all other
+upstream components used by this project.
+
 ## Prism Launcher
 
      Prism Launcher - Minecraft Launcher
